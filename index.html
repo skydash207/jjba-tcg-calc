@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="part1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJBA TCG Tracker — My Team</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       PART 1–7 THEMES (MC-inspired flat, high-contrast palettes — zero neon)
+       ===================================================================== */
+    /* Part 1: Jonathan Joestar — Navy/Cobalt Blue, Warm Cream, Golden Brown/Amber */
+    :root, [data-theme="part1"] {
+      --bg: #13223f;
+      --surface: #1b3159;
+      --surface-alt: #0d182e;
+      --text: #faf3e6;
+      --text-muted: #d6c8b2;
+      --primary: #d4943a;
+      --primary-text: #13223f;
+      --accent: #2d5fa8;
+      --accent-text: #ffffff;
+      --border: #2f4d85;
+      --hp-bar: #c93b3b;
+      --st-bar: #d4943a;
+    }
+    /* Part 2: Joseph Joestar — Army Olive/Teal-Green, Terracotta/Magenta Scarf, Cream/Gold */
+    [data-theme="part2"] {
+      --bg: #1f2b22;
+      --surface: #2a3b2e;
+      --surface-alt: #161f18;
+      --text: #faf3e3;
+      --text-muted: #c8cfc2;
+      --primary: #d9a036;
+      --primary-text: #161f18;
+      --accent: #b84a62;
+      --accent-text: #ffffff;
+      --border: #405745;
+      --hp-bar: #c2593f;
+      --st-bar: #2a8a7e;
+    }
+    /* Part 3: Jotaro Kujo — Deep Midnight Black/Charcoal, Royal Purple, Gold Chain */
+    [data-theme="part3"] {
+      --bg: #121217;
+      --surface: #1c1b24;
+      --surface-alt: #0b0b0f;
+      --text: #f3f0f7;
+      --text-muted: #b6b0c4;
+      --primary: #d4af37;
+      --primary-text: #121217;
+      --accent: #6d3fa0;
+      --accent-text: #ffffff;
+      --border: #322f42;
+      --hp-bar: #c83e4d;
+      --st-bar: #d4af37;
+    }
+    /* Part 4: Josuke Higashikata — Deep Indigo/Navy Uniform, Magenta/Pink Heart, Cyan/Gold */
+    [data-theme="part4"] {
+      --bg: #1b1e3d;
+      --surface: #262b54;
+      --surface-alt: #12152b;
+      --text: #f8f5fc;
+      --text-muted: #c2c5de;
+      --primary: #e05396;
+      --primary-text: #ffffff;
+      --accent: #38bdf8;
+      --accent-text: #12152b;
+      --border: #3d447d;
+      --hp-bar: #e05396;
+      --st-bar: #eab308;
+    }
+    /* Part 5: Giorno Giovanna — Royal Pink/Magenta Suit, Golden Blonde/Ladybug, Deep Plum */
+    [data-theme="part5"] {
+      --bg: #361229;
+      --surface: #4a1a38;
+      --surface-alt: #240b1b;
+      --text: #fdf4f8;
+      --text-muted: #dec0cf;
+      --primary: #e8b931;
+      --primary-text: #240b1b;
+      --accent: #c73e84;
+      --accent-text: #ffffff;
+      --border: #692850;
+      --hp-bar: #d63a6e;
+      --st-bar: #e8b931;
+    }
+    /* Part 6: Jolyne Cujoh — Dark Teal/Slate Blue, Crisp Green Spiderweb, Bright Yellow/Gold */
+    [data-theme="part6"] {
+      --bg: #10242c;
+      --surface: #183440;
+      --surface-alt: #0a181e;
+      --text: #f2f9f7;
+      --text-muted: #aec9c4;
+      --primary: #6ec25a;
+      --primary-text: #0a181e;
+      --accent: #e5c138;
+      --accent-text: #0a181e;
+      --border: #2a5261;
+      --hp-bar: #d64550;
+      --st-bar: #e5c138;
+    }
+    /* Part 7: Johnny Joestar — Sky/Powder Blue Hoodie, Crisp White, Dark Indigo/Gold */
+    [data-theme="part7"] {
+      --bg: #eaf4fb;
+      --surface: #ffffff;
+      --surface-alt: #d6e9f7;
+      --text: #1c2d4a;
+      --text-muted: #4b6285;
+      --primary: #2b6cb0;
+      --primary-text: #ffffff;
+      --accent: #c9972b;
+      --accent-text: #1c2d4a;
+      --border: #b3d4ed;
+      --hp-bar: #c53030;
+      --st-bar: #2b6cb0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .theme-surface-alt {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .theme-primary-btn {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .theme-accent-btn {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .theme-muted { color: var(--text-muted); }
+    .theme-border { border-color: var(--border); }
+    .bar-track {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .hp-fill { background-color: var(--hp-bar); transition: width 0.25s ease; }
+    .st-fill { background-color: var(--st-bar); transition: width 0.25s ease; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 theme-surface border-b px-3 py-2.5 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight">JJBA TCG Tracker</span>
+        <span id="headerModeBadge" class="text-[11px] font-bold uppercase px-2 py-0.5 rounded theme-surface-alt theme-muted">FFA</span>
+      </div>
+
+      <!-- Theme Selector & Quick Tools -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <select id="themeSelector" aria-label="Select JoJo Part Theme"
+          class="text-xs font-semibold px-2.5 py-1.5 rounded-lg theme-surface-alt cursor-pointer focus:outline-none">
+          <option value="part1">Part 1: Phantom Blood</option>
+          <option value="part2">Part 2: Battle Tendency</option>
+          <option value="part3">Part 3: Stardust Crusaders</option>
+          <option value="part4">Part 4: Diamond is Unbreakable</option>
+          <option value="part5">Part 5: Golden Wind</option>
+          <option value="part6">Part 6: Stone Ocean</option>
+          <option value="part7">Part 7: Steel Ball Run</option>
+        </select>
+
+        <button type="button" id="btnOpenChaos" class="text-xs font-bold px-2.5 py-1.5 rounded-lg theme-accent-btn hover:opacity-90">
+          🎡 Chaos Wheels
+        </button>
+        <button type="button" id="btnOpenBoosts" class="text-xs font-bold px-2.5 py-1.5 rounded-lg theme-surface-alt hover:opacity-90">
+          ✨ Team Boosts
+        </button>
+        <button type="button" id="btnOpenNotes" class="text-xs font-bold px-2.5 py-1.5 rounded-lg theme-surface-alt hover:opacity-90">
+          📝 Notes
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-4xl mx-auto flex gap-1.5 mt-2.5">
+      <button type="button" id="tabBtn-battle" data-tab="battle" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn">
+        ⚔ Battle
+      </button>
+      <button type="button" id="tabBtn-cards" data-tab="cards" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">
+        🃏 Cards
+      </button>
+      <button type="button" id="tabBtn-setup" data-tab="setup" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">
+        ⚙ Setup
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Message Container -->
+  <div id="toastBox" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-4xl mx-auto px-3 pt-4 space-y-4">
+
+    <!-- ==================== BATTLE TAB (MY TEAM) ==================== -->
+    <section id="tab-battle" class="space-y-4">
+      <!-- Round & Turn Bar -->
+      <div class="theme-surface rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="text-base sm:text-lg font-extrabold">Round <span id="roundNumber">1</span></div>
+          <span class="text-xs theme-muted font-medium">Ults unlock at Round 3 (or 1 living card left)</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btnUndo" disabled
+            class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt disabled:opacity-40 hover:opacity-90">
+            ↩ Undo
+          </button>
+          <button type="button" id="btnEndRound"
+            class="px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn hover:opacity-90">
+            End Round →
+          </button>
+        </div>
+      </div>
+
+      <!-- My Team Header & Skip Turn -->
+      <div class="theme-surface rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="myTeamName" class="font-extrabold text-sm sm:text-base">My Team</span>
+          <span id="bossBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-rose-700 text-white">BOSS 2×</span>
+          <span id="aliveCountBadge" class="text-xs theme-muted">0/0 alive</span>
+        </div>
+        <button type="button" id="btnSkipTurn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold theme-primary-btn disabled:opacity-40 hover:opacity-90">
+          Skip Turn (MAX ST)
+        </button>
+      </div>
+
+      <!-- My Team Cards Grid -->
+      <div id="myTeamGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <!-- Battle Log -->
+      <details class="theme-surface rounded-xl p-3" open>
+        <summary class="font-bold text-sm cursor-pointer select-none flex items-center justify-between">
+          <span>Battle Log (<span id="logCount">0</span>)</span>
+          <span class="text-xs theme-muted font-normal">Tap to toggle</span>
+        </summary>
+        <div class="mt-3 flex justify-end">
+          <button type="button" id="btnClearLog" class="text-xs theme-muted underline hover:opacity-80">Clear Log</button>
+        </div>
+        <ul id="battleLogList" class="mt-2 space-y-1.5 max-h-56 overflow-y-auto text-xs"></ul>
+      </details>
+    </section>
+
+    <!-- ==================== CARDS TAB ==================== -->
+    <section id="tab-cards" class="hidden space-y-4">
+      <div class="theme-surface rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold">Card Library</h2>
+          <p class="text-xs theme-muted"><span id="cardTotal">0</span> cards saved in localStorage</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnAddCard" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-primary-btn">+ Add Card</button>
+          <button type="button" id="btnExportCards" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Export JSON</button>
+          <label class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt cursor-pointer">
+            Import JSON
+            <input type="file" id="importCardsInput" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="btnResetCards" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div id="cardLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== SETUP TAB ==================== -->
+    <section id="tab-setup" class="hidden space-y-4">
+      <div class="theme-surface rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
+          <div>
+            <h2 class="text-base font-extrabold">My Team Setup</h2>
+            <p class="text-xs theme-muted">Pick game mode, team name, and your cards.</p>
+          </div>
+          <button type="button" id="btnStartMatch" class="px-5 py-2 rounded-lg text-sm font-extrabold theme-primary-btn hover:opacity-90">
+            Start Match
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setupMode" class="block text-xs font-bold mb-1">Game Mode</label>
+            <select id="setupMode" class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm font-semibold focus:outline-none">
+              <option value="FFA">Free For All (FFA)</option>
+              <option value="2v2">2v2 Teams</option>
+              <option value="Chaos">Chaos Mode</option>
+              <option value="Boss Battle">Boss Battle (Boss gets 2× HP, ST & Move ST Cost)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setupTeamName" class="block text-xs font-bold mb-1">Team Name</label>
+            <input id="setupTeamName" type="text" placeholder="e.g. My Team"
+              class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm font-semibold focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="setupBossRow" class="hidden">
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer theme-surface-alt px-3 py-2 rounded-lg">
+            <input type="checkbox" id="setupIsBoss" class="w-4 h-4 accent-amber-500" />
+            I am the Boss (2× HP, 2× ST, 2× Move ST Cost)
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">My Cards</span>
+            <button type="button" id="btnSetupAddCard" class="px-2.5 py-1 rounded text-xs font-bold theme-surface-alt">+ Add Slot</button>
+          </div>
+          <div id="setupSlotsContainer" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: ADJUST HP / ST ==================== -->
+  <div id="adjustStatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3">
+    <div class="theme-surface w-full max-w-xs rounded-xl p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 id="adjustStatTitle" class="font-extrabold text-sm">Adjust Stat</h3>
+        <button type="button" data-close-modal="adjustStatModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <form id="adjustStatForm" class="space-y-3">
+        <input type="hidden" id="adjustStatUid" />
+        <input type="hidden" id="adjustStatField" />
+        <div>
+          <label id="adjustStatLabel" for="adjustStatInput" class="block text-xs font-semibold theme-muted mb-1">
+            Type positive to add or negative to subtract
+          </label>
+          <input id="adjustStatInput" type="number" step="1" required placeholder="e.g. 50 or -50"
+            class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm font-bold focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="adjustStatModal" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn">Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADJUST MAX HP / ST ==================== -->
+  <div id="adjustMaxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3">
+    <div class="theme-surface w-full max-w-xs rounded-xl p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 id="adjustMaxTitle" class="font-extrabold text-sm">Edit Max HP / ST</h3>
+        <button type="button" data-close-modal="adjustMaxModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <form id="adjustMaxForm" class="space-y-3">
+        <input type="hidden" id="adjustMaxUid" />
+        <div>
+          <label for="adjustMaxHpInput" class="block text-xs font-semibold theme-muted mb-1">Max HP</label>
+          <input id="adjustMaxHpInput" type="number" min="1" step="1" required
+            class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm font-bold focus:outline-none" />
+        </div>
+        <div>
+          <label for="adjustMaxStInput" class="block text-xs font-semibold theme-muted mb-1">Max ST</label>
+          <input id="adjustMaxStInput" type="number" min="1" step="1" required
+            class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm font-bold focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="adjustMaxModal" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn">Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT CARD ==================== -->
+  <div id="cardFormModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 overflow-y-auto">
+    <div class="theme-surface w-full max-w-xl rounded-xl p-4 my-auto max-h-[92vh] overflow-y-auto space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 id="cardFormTitle" class="font-extrabold text-base">Add Card</h3>
+        <button type="button" data-close-modal="cardFormModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <form id="cardForm" class="space-y-3">
+        <input type="hidden" id="cfId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="sm:col-span-2">
+            <label for="cfName" class="block text-xs font-bold mb-1">Card Name</label>
+            <input id="cfName" required placeholder="e.g. Josuke vs Okuyasu" class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label for="cfRarity" class="block text-xs font-bold mb-1">Rarity</label>
+            <select id="cfRarity" class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm focus:outline-none">
+              <option value="Epic">Epic</option>
+              <option value="Legendary">Legendary</option>
+              <option value="Mythical">Mythical</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="cfHp" class="block text-xs font-bold mb-1">HP</label>
+              <input id="cfHp" type="number" min="1" value="500" required class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label for="cfSt" class="block text-xs font-bold mb-1">ST</label>
+              <input id="cfSt" type="number" min="0" value="250" required class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs font-bold pt-1">Moves (M1, M2, M3 optional, Ult)</div>
+        <div id="cfMovesContainer" class="space-y-2"></div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t theme-border">
+          <button type="button" data-close-modal="cardFormModal" class="px-4 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn">Save Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CHAOS WHEELS ==================== -->
+  <div id="chaosModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3">
+    <div class="theme-surface w-full max-w-md rounded-xl p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 class="font-extrabold text-base">Wheel of Chaos</h3>
+        <button type="button" data-close-modal="chaosModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-wheel="happiness" class="py-2 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:opacity-90">Happiness</button>
+        <button type="button" data-wheel="doom" class="py-2 px-2 rounded-lg text-xs font-bold bg-rose-700 text-white hover:opacity-90">Doom</button>
+        <button type="button" data-wheel="greatness" class="py-2 px-2 rounded-lg text-xs font-bold bg-amber-500 text-black hover:opacity-90">Greatness</button>
+      </div>
+      <div class="theme-surface-alt rounded-lg p-4 text-center min-h-[88px] flex flex-col justify-center">
+        <div id="chaosWheelLabel" class="text-[11px] font-bold uppercase theme-muted mb-1">Tap a wheel to spin</div>
+        <div id="chaosWheelResult" class="text-sm font-bold">Ready</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEAM BOOSTS ==================== -->
+  <div id="boostsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3">
+    <div class="theme-surface w-full max-w-md rounded-xl p-4 space-y-3 max-h-[85vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 class="font-extrabold text-base">Team Boosts Reference</h3>
+        <button type="button" data-close-modal="boostsModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="space-y-2 overflow-y-auto pr-1 text-xs">
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>1) Jotaro + Jolyne:</strong> +15 dmg, +50 max HP, +20 healing</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>2) Giorno + Fugo + Coco:</strong> +100 healing, +35 dmg, +100 max HP</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>3) Jonathan + Joseph + Caesar:</strong> +40 dmg on vampires, +95 max HP, +10 dmg</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>4) Jotaro + Koichi:</strong> +20 max ST, Koichi can use M2 on 2 characters</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>5) Giorno + Dio:</strong> +50 max HP, Giorno heals Dio +55, +50 dmg</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>6) Josuke + Rohan:</strong> +20 dmg, -50 HP, Josuke can heal 2 Ch for 90 ST</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>7) Jotaro + Josuke:</strong> +50 healing, +30 dmg</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>8) Pucci + Dio:</strong> +30 dmg, +100 HP, +70 ST</div>
+        <div class="theme-surface-alt rounded-lg p-2.5"><strong>9) Johnny + Gyro:</strong> +90 max HP, +30 dmg, Gyro can use M2 on 2 people</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NOTES ==================== -->
+  <div id="notesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3">
+    <div class="theme-surface w-full max-w-md rounded-xl p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b theme-border pb-2">
+        <h3 class="font-extrabold text-base">Match Notes</h3>
+        <button type="button" data-close-modal="notesModal" class="text-lg font-bold px-2">✕</button>
+      </div>
+      <textarea id="notesTextarea" rows="8"
+        class="w-full rounded-lg theme-surface-alt px-3 py-2 text-sm focus:outline-none resize-y"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="btnClearNotes" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white hover:opacity-90">Clear</button>
+        <button type="button" id="btnSaveNotes" class="px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn hover:opacity-90">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEYS = {
+        THEME: 'jjba_tracker_theme_v4',
+        CARDS: 'jjba_tracker_cards_v4',
+        MATCH: 'jjba_tracker_myteam_v4',
+        NOTES: 'jjba_tracker_notes_v4',
+      };
+
+      const DEFAULT_CARDS = [
+        {
+          id: 'test',
+          name: 'test',
+          rarity: 'Epic',
+          maxHp: 500,
+          maxSt: 250,
+          moves: [
+            { slot: 'M1', name: 'Move 1', stCost: 50, dmg: 50, targets: 1, heal: 0, stRestore: 0, trueDmg: false },
+            { slot: 'M2', name: 'Move 2', stCost: 70, dmg: 80, targets: 1, heal: 0, stRestore: 0, trueDmg: false },
+            { slot: 'Ult', name: 'Ultimate', stCost: 100, dmg: 150, targets: 1, heal: 0, stRestore: 0, trueDmg: false }
+          ]
+        }
+      ];
+
+      const CHAOS_WHEELS = {
+        happiness: [
+          'Heal all alive members by 100 HP',
+          '+90 dmg buff for 1 turn',
+          'Spin the Wheel of Doom',
+          'Steal 100 HP off chosen opponent character',
+          'Full stamina',
+          'Deal 85 dmg to chosen target',
+          'Make a player of your choice skip a turn',
+          'Spin a rarity wheel and use their M1',
+          'Bubble barrier for your team for 2 turns',
+          'Moves cost 50% less stamina for 1 turn',
+          "Can't take dmg from any M2s for 1 turn",
+          'Spin Wheel of Greatness',
+          'If dead character, use their M1 (else +30 dmg 1 turn)',
+          'Choose one player as teammate for 1 turn',
+          'Counter 50 dmg for 1 turn',
+          'Use any move twice in 1 turn (no ultimate)',
+          'If awakening, use one move from awakening character'
+        ],
+        doom: [
+          'Spin the Wheel of Happiness',
+          'Lose 50 HP on all characters',
+          "Can't use ultimates for 1 turn",
+          '-30 dmg for 1 turn',
+          'Lose 100 HP (choice if any character over 400 HP)',
+          'Spin rarity wheel & use their M1 on your own character',
+          '-85 stamina',
+          "Can't use M1 and M2 for 1 turn",
+          'Switch highest HP character with lowest HP player (2 turns)',
+          'Play RPS: lose = -50 HP all, win = -10 HP all',
+          'Spin Wheel of Greatness',
+          'Revive dead char (cannot act) or lose 100 HP on one char',
+          'Stand -40 HP, Vampire -55 HP, Hamon -20 HP',
+          'Must skip your turn with NO stamina regain',
+          'Spin Doom again and do BOTH punishments',
+          "Can't have the Wheel of Happiness for 1 turn"
+        ],
+        greatness: [
+          'Switch your Legendary of choice with a Mythic (spin)',
+          'Switch your Epic of choice with a Legendary (spin)',
+          'Full heal',
+          'Full stamina',
+          'Get ultimate with NO stamina needed',
+          'Take 100 less dmg for 1 turn'
+        ]
+      };
+
+      // ==================== STATE ====================
+      let cards = [];
+      let match = null;
+      let historyStack = [];
+      let setupDraft = null;
+
+      // ==================== UTILITIES ====================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        const div = document.createElement('div');
+        div.className = 'theme-surface border-2 rounded-lg px-3 py-2 text-xs font-bold text-center shadow-lg';
+        div.style.borderColor = 'var(--primary)';
+        div.textContent = msg;
+        box.appendChild(div);
+        setTimeout(() => div.remove(), 2000);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function saveCards() {
+        try { localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(cards)); } catch (e) {}
+      }
+
+      function saveMatch() {
+        try { localStorage.setItem(STORAGE_KEYS.MATCH, JSON.stringify(match)); } catch (e) {}
+      }
+
+      function setTheme(themeId, persist = true) {
+        document.documentElement.setAttribute('data-theme', themeId);
+        const sel = document.getElementById('themeSelector');
+        if (sel) sel.value = themeId;
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEYS.THEME, themeId); } catch (e) {}
+        }
+      }
+
+      function pushHistory() {
+        historyStack.push(JSON.stringify(match));
+        if (historyStack.length > 25) historyStack.shift();
+        document.getElementById('btnUndo').disabled = historyStack.length === 0;
+      }
+
+      function addLog(text) {
+        match.log.unshift(`[R${match.round}] ${text}`);
+        if (match.log.length > 40) match.log = match.log.slice(0, 40);
+      }
+
+      function buildTeamRuntime(name, cardIds, isBoss) {
+        const mult = isBoss ? 2 : 1;
+        return {
+          name: name || 'My Team',
+          isBoss: !!isBoss,
+          usedMoveThisRound: false,
+          members: cardIds.map((cid, idx) => {
+            const base = cards.find(c => c.id === cid) || cards[0];
+            const maxHp = base.maxHp * mult;
+            const maxSt = base.maxSt * mult;
+            return {
+              uid: `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${idx}`,
+              cardId: base.id,
+              name: base.name,
+              rarity: base.rarity,
+              hp: maxHp,
+              maxHp,
+              st: maxSt,
+              maxSt,
+              usedThisRound: false,
+              moves: base.moves.map(mv => ({ ...mv, stCost: mv.stCost * mult }))
+            };
+          })
+        };
+      }
+
+      function createDefaultMatch() {
+        return {
+          mode: 'FFA',
+          round: 1,
+          log: ['Notes tracker ready! Use moves, Take Dmg, ± HP/ST, or Skip Turn (MAX ST).'],
+          team: buildTeamRuntime('My Team', [cards[0]?.id, cards[1]?.id, cards[2]?.id].filter(Boolean), false)
+        };
+      }
+
+      // ==================== RENDERING ====================
+      function switchTab(tabName) {
+        ['battle', 'cards', 'setup'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+          const btn = document.getElementById(`tabBtn-${t}`);
+          if (t === tabName) {
+            btn.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold theme-primary-btn';
+          } else {
+            btn.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold theme-surface-alt';
+          }
+        });
+        if (tabName === 'setup') {
+          initSetupDraft();
+          renderSetupSlots();
+        }
+        if (tabName === 'cards') renderCardsLibrary();
+      }
+
+      function renderLog() {
+        document.getElementById('logCount').textContent = match.log.length;
+        const list = document.getElementById('battleLogList');
+        if (match.log.length === 0) {
+          list.innerHTML = '<li class="theme-muted italic">No actions yet.</li>';
+          return;
+        }
+        list.innerHTML = match.log
+          .map(entry => `<li class="theme-surface-alt rounded px-2.5 py-1.5">${escapeHtml(entry)}</li>`)
+          .join('');
+      }
+
+      function renderBattle() {
+        const team = match.team;
+        const aliveCount = team.members.filter(m => m.hp > 0).length;
+
+        document.getElementById('roundNumber').textContent = match.round;
+        document.getElementById('headerModeBadge').textContent = match.mode;
+        document.getElementById('myTeamName').textContent = team.name;
+        document.getElementById('bossBadge').classList.toggle('hidden', !team.isBoss);
+        document.getElementById('aliveCountBadge').textContent = `${aliveCount}/${team.members.length} alive`;
+        document.getElementById('btnUndo').disabled = historyStack.length === 0;
+        document.getElementById('btnSkipTurn').disabled = aliveCount === 0 || team.usedMoveThisRound;
+
+        const grid = document.getElementById('myTeamGrid');
+        grid.innerHTML = team.members.map(m => {
+          const isKO = m.hp <= 0;
+          const ultReady = !isKO && (match.round >= 3 || aliveCount === 1);
+          const hpPct = Math.max(0, Math.min(100, (m.hp / m.maxHp) * 100));
+          const stPct = Math.max(0, Math.min(100, m.maxSt > 0 ? (m.st / m.maxSt) * 100 : 0));
+
+          const movesHtml = m.moves.map((mv, mvIdx) => {
+            const disabled = isKO || m.st < mv.stCost || (mv.slot === 'Ult' && !ultReady);
+            return `
+              <button type="button" data-action="use-move" data-uid="${escapeHtml(m.uid)}" data-move="${mvIdx}" ${disabled ? 'disabled' : ''}
+                class="p-1.5 rounded-lg text-left theme-surface-alt hover:opacity-90 disabled:opacity-35 transition">
+                <div class="text-[10px] font-extrabold truncate">${escapeHtml(mv.slot)}: ${escapeHtml(mv.name)}</div>
+                <div class="text-[10px] theme-muted">${mv.stCost} ST${mv.dmg ? ` · ${mv.dmg}d` : ''}</div>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="theme-surface rounded-xl p-3 space-y-2.5 ${isKO ? 'opacity-55' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm flex items-center gap-1.5 flex-wrap">
+                  <span>${escapeHtml(m.name)}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded theme-surface-alt theme-muted">${escapeHtml(m.rarity)}</span>
+                  ${ultReady ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-black">ULT READY</span>' : ''}
+                  ${isKO ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-700 text-white">KO</span>' : ''}
+                </div>
+                ${m.usedThisRound ? '<span class="text-[10px] font-semibold theme-muted shrink-0">Acted</span>' : ''}
+              </div>
+
+              <div class="space-y-0.5">
+                <div class="flex justify-between text-[11px] font-semibold">
+                  <span>HP</span><span>${m.hp} / ${m.maxHp}</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bar-track overflow-hidden">
+                  <div class="h-full hp-fill" style="width:${hpPct}%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-0.5">
+                <div class="flex justify-between text-[11px] font-semibold">
+                  <span>ST</span><span>${m.st} / ${m.maxSt}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bar-track overflow-hidden">
+                  <div class="h-full st-fill" style="width:${stPct}%"></div>
+                </div>
+              </div>
+
+              <!-- Quick Take Dmg + ± HP / ± ST -->
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" placeholder="Dmg taken" data-dmg-input="${escapeHtml(m.uid)}"
+                  class="flex-1 min-w-0 rounded-lg theme-surface-alt px-2 py-1.5 text-xs font-semibold focus:outline-none" />
+                <button type="button" data-action="take-dmg" data-uid="${escapeHtml(m.uid)}"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-700 text-white hover:opacity-90 shrink-0">
+                  Take Dmg
+                </button>
+                <button type="button" data-action="adjust-stat" data-uid="${escapeHtml(m.uid)}" data-field="hp"
+                  class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold theme-surface-alt hover:opacity-80 shrink-0">± HP</button>
+                <button type="button" data-action="adjust-stat" data-uid="${escapeHtml(m.uid)}" data-field="st"
+                  class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold theme-surface-alt hover:opacity-80 shrink-0">± ST</button>
+                <button type="button" data-action="adjust-max" data-uid="${escapeHtml(m.uid)}" title="Edit Max HP / ST"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-bold theme-surface-alt hover:opacity-80 shrink-0">⚙ Max</button>
+              </div>
+
+              <div class="grid ${m.moves.length === 4 ? 'grid-cols-2' : 'grid-cols-3'} gap-1.5 pt-1 border-t theme-border">
+                ${movesHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        renderLog();
+      }
+
+      function renderCardsLibrary() {
+        document.getElementById('cardTotal').textContent = cards.length;
+        const grid = document.getElementById('cardLibraryGrid');
+        grid.innerHTML = cards.map(c => `
+          <div class="theme-surface rounded-xl p-3 flex flex-col justify-between gap-2.5">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm leading-tight">${escapeHtml(c.name)}</div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded theme-surface-alt theme-muted shrink-0">${escapeHtml(c.rarity)}</span>
+              </div>
+              <div class="text-xs theme-muted font-semibold">HP: ${c.maxHp} &nbsp;|&nbsp; ST: ${c.maxSt}</div>
+              <div class="space-y-1">
+                ${c.moves.map(mv => `
+                  <div class="theme-surface-alt rounded px-2 py-1 text-[11px] flex justify-between gap-2">
+                    <span class="font-semibold truncate">${escapeHtml(mv.slot)}: ${escapeHtml(mv.name)}</span>
+                    <span class="theme-muted shrink-0">${mv.stCost} ST${mv.dmg ? ` · ${mv.dmg}d` : ''}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t theme-border">
+              <button type="button" data-action="edit-card" data-id="${escapeHtml(c.id)}" class="flex-1 py-1.5 rounded-lg text-xs font-bold theme-surface-alt">Edit</button>
+              <button type="button" data-action="delete-card" data-id="${escapeHtml(c.id)}" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function initSetupDraft() {
+        document.getElementById('setupMode').value = match.mode || 'FFA';
+        document.getElementById('setupTeamName').value = match.team?.name || 'My Team';
+        document.getElementById('setupIsBoss').checked = !!match.team?.isBoss;
+        document.getElementById('setupBossRow').classList.toggle('hidden', match.mode !== 'Boss Battle');
+        setupDraft = (match.team?.members || []).map(m => m.cardId);
+      }
+
+      function renderSetupSlots() {
+        if (!setupDraft) initSetupDraft();
+        const container = document.getElementById('setupSlotsContainer');
+        container.innerHTML = setupDraft.map((cid, idx) => `
+          <div class="flex gap-2">
+            <select data-setup-slot="${idx}" class="flex-1 rounded-lg theme-surface-alt px-3 py-2 text-xs font-semibold focus:outline-none">
+              ${cards.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === cid ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.rarity)})</option>`).join('')}
+            </select>
+            ${setupDraft.length > 1 ? `<button type="button" data-action="remove-slot" data-slot="${idx}" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold">✕</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      // ==================== ADJUST HP / ST MODAL ====================
+      function openAdjustStatModal(uid, field) {
+        const m = match.team.members.find(x => x.uid === uid);
+        if (!m) return;
+        const upper = field.toUpperCase();
+        const maxVal = field === 'hp' ? m.maxHp : m.maxSt;
+        document.getElementById('adjustStatUid').value = uid;
+        document.getElementById('adjustStatField').value = field;
+        document.getElementById('adjustStatTitle').textContent = `Adjust ${upper} — ${m.name}`;
+        document.getElementById('adjustStatLabel').textContent =
+          `Current: ${m[field]} / ${maxVal}. Enter positive to add or negative to subtract:`;
+        const input = document.getElementById('adjustStatInput');
+        input.value = '';
+        openModal('adjustStatModal');
+        setTimeout(() => input.focus(), 50);
+      }
+
+      // ==================== ADJUST MAX HP / ST MODAL ====================
+      function openAdjustMaxModal(uid) {
+        const m = match.team.members.find(x => x.uid === uid);
+        if (!m) return;
+        document.getElementById('adjustMaxUid').value = uid;
+        document.getElementById('adjustMaxTitle').textContent = `Edit Max — ${m.name}`;
+        document.getElementById('adjustMaxHpInput').value = m.maxHp;
+        document.getElementById('adjustMaxStInput').value = m.maxSt;
+        openModal('adjustMaxModal');
+        setTimeout(() => document.getElementById('adjustMaxHpInput').focus(), 50);
+      }
+
+      // ==================== CARD FORM MODAL ====================
+      function openCardForm(id = null) {
+        const existing = id ? cards.find(c => c.id === id) : null;
+        document.getElementById('cardFormTitle').textContent = existing ? 'Edit Card' : 'Add Card';
+        document.getElementById('cfId').value = existing ? existing.id : '';
+        document.getElementById('cfName').value = existing ? existing.name : '';
+        document.getElementById('cfRarity').value = existing ? existing.rarity : 'Mythical';
+        document.getElementById('cfHp').value = existing ? existing.maxHp : 500;
+        document.getElementById('cfSt').value = existing ? existing.maxSt : 250;
+
+        const slots = ['M1', 'M2', 'M3', 'Ult'];
+        document.getElementById('cfMovesContainer').innerHTML = slots.map((slot, i) => {
+          const isOptional = slot === 'M3';
+          const mv = existing?.moves.find(m => m.slot === slot) || { name: '', stCost: 50, dmg: 0, targets: 1, heal: 0, stRestore: 0, trueDmg: false };
+          return `
+            <div class="theme-surface-alt rounded-lg p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold">${slot}${isOptional ? ' (Optional)' : ''}</span>
+                <label class="text-[11px] flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" id="cf-mv-true-${i}" ${mv.trueDmg ? 'checked' : ''} /> Ignore Shield
+                </label>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <input id="cf-mv-name-${i}" placeholder="Move Name" value="${escapeHtml(mv.name)}" ${isOptional ? '' : 'required'} class="col-span-2 sm:col-span-1 rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+                <input id="cf-mv-st-${i}" type="number" min="0" placeholder="ST Cost" value="${mv.stCost}" class="rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+                <input id="cf-mv-dmg-${i}" type="number" min="0" placeholder="Damage" value="${mv.dmg}" class="rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+                <input id="cf-mv-targets-${i}" type="number" min="0" max="4" placeholder="Targets" value="${mv.targets}" class="rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+                <input id="cf-mv-heal-${i}" type="number" min="0" placeholder="Heal" value="${mv.heal}" class="rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+                <input id="cf-mv-strest-${i}" type="number" min="0" placeholder="+ST" value="${mv.stRestore}" class="rounded theme-surface px-2 py-1 text-xs focus:outline-none" />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        openModal('cardFormModal');
+      }
+
+      // ==================== INIT LOAD ====================
+      setTheme(localStorage.getItem(STORAGE_KEYS.THEME) || 'part1', false);
+
+      try {
+        const rawCards = localStorage.getItem(STORAGE_KEYS.CARDS);
+        cards = rawCards ? JSON.parse(rawCards) : JSON.parse(JSON.stringify(DEFAULT_CARDS));
+        if (!Array.isArray(cards) || cards.length === 0) cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      } catch (e) {
+        cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      }
+
+      try {
+        const rawMatch = localStorage.getItem(STORAGE_KEYS.MATCH);
+        match = rawMatch ? JSON.parse(rawMatch) : createDefaultMatch();
+        if (!match || !match.team || !Array.isArray(match.team.members)) match = createDefaultMatch();
+      } catch (e) {
+        match = createDefaultMatch();
+      }
+
+      renderBattle();
+      renderCardsLibrary();
+
+      // ==================== EVENT LISTENERS ====================
+      document.getElementById('themeSelector').addEventListener('change', (e) => setTheme(e.target.value));
+      document.getElementById('btnOpenChaos').addEventListener('click', () => openModal('chaosModal'));
+      document.getElementById('btnOpenBoosts').addEventListener('click', () => openModal('boostsModal'));
+      document.getElementById('btnOpenNotes').addEventListener('click', () => {
+        try {
+          document.getElementById('notesTextarea').value = localStorage.getItem(STORAGE_KEYS.NOTES) || '';
+        } catch (e) {
+          document.getElementById('notesTextarea').value = '';
+        }
+        openModal('notesModal');
+      });
+      document.getElementById('btnSaveNotes').addEventListener('click', () => {
+        const val = document.getElementById('notesTextarea').value;
+        try { localStorage.setItem(STORAGE_KEYS.NOTES, val); } catch (e) {}
+        closeModal('notesModal');
+        showToast('Notes saved!');
+      });
+      document.getElementById('btnClearNotes').addEventListener('click', () => {
+        document.getElementById('notesTextarea').value = '';
+        try { localStorage.removeItem(STORAGE_KEYS.NOTES); } catch (e) {}
+        showToast('Notes cleared!');
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      // Undo & End Round
+      document.getElementById('btnUndo').addEventListener('click', () => {
+        if (historyStack.length === 0) return;
+        match = JSON.parse(historyStack.pop());
+        saveMatch();
+        renderBattle();
+        showToast('Undid last action');
+      });
+
+      document.getElementById('btnEndRound').addEventListener('click', () => {
+        pushHistory();
+        match.round += 1;
+        match.team.usedMoveThisRound = false;
+        match.team.members.forEach(m => { m.usedThisRound = false; });
+        addLog(`--- Round ${match.round} ---`);
+        saveMatch();
+        renderBattle();
+        showToast(`Round ${match.round}`);
+      });
+
+      // Skip Turn -> MAX ST for every living card on My Team
+      document.getElementById('btnSkipTurn').addEventListener('click', () => {
+        if (match.team.usedMoveThisRound) return;
+        pushHistory();
+        match.team.members.forEach(m => { if (m.hp > 0) m.st = m.maxSt; });
+        match.team.usedMoveThisRound = true;
+        addLog(`${match.team.name} skipped turn (living cards restored to MAX ST)`);
+        saveMatch();
+        renderBattle();
+        showToast('Restored to MAX ST!');
+      });
+
+      document.getElementById('btnClearLog').addEventListener('click', () => {
+        match.log = [];
+        saveMatch();
+        renderLog();
+      });
+
+      // Delegated clicks inside My Team Grid
+      document.getElementById('myTeamGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn || btn.disabled) return;
+        const action = btn.getAttribute('data-action');
+        const uid = btn.getAttribute('data-uid');
+        const m = match.team.members.find(x => x.uid === uid);
+        if (!m) return;
+
+        if (action === 'take-dmg') {
+          const input = document.querySelector(`input[data-dmg-input="${uid}"]`);
+          const dmg = parseInt(input?.value || '0', 10);
+          if (isNaN(dmg) || dmg <= 0) {
+            showToast('Enter damage taken first.');
+            return;
+          }
+          pushHistory();
+          m.hp = Math.max(0, m.hp - dmg);
+          addLog(`${m.name} took ${dmg} dmg (${m.hp}/${m.maxHp} HP)${m.hp === 0 ? ' [KO]' : ''}`);
+          saveMatch();
+          renderBattle();
+          showToast(`-${dmg} HP on ${m.name}`);
+        } else if (action === 'adjust-stat') {
+          openAdjustStatModal(uid, btn.getAttribute('data-field'));
+        } else if (action === 'adjust-max') {
+          openAdjustMaxModal(uid);
+        } else if (action === 'use-move') {
+          const mvIdx = parseInt(btn.getAttribute('data-move'), 10);
+          const mv = m.moves[mvIdx];
+          if (!mv || m.st < mv.stCost) {
+            showToast('Not enough stamina!');
+            return;
+          }
+          pushHistory();
+          m.st = Math.max(0, m.st - mv.stCost);
+          m.usedThisRound = true;
+          match.team.usedMoveThisRound = true;
+
+          const parts = [`${m.name} used ${mv.slot}: ${mv.name} (-${mv.stCost} ST)`];
+          if (mv.dmg > 0) parts.push(`[${mv.dmg} dmg${mv.targets > 1 ? ` ×${mv.targets}` : ''}]`);
+          if (mv.heal > 0) {
+            m.hp = Math.min(m.maxHp, m.hp + mv.heal);
+            parts.push(`(+${mv.heal} HP)`);
+          }
+          if (mv.stRestore > 0) {
+            m.st = Math.min(m.maxSt, m.st + mv.stRestore);
+            parts.push(`(+${mv.stRestore} ST)`);
+          }
+          addLog(parts.join(' '));
+          saveMatch();
+          renderBattle();
+          showToast(`${mv.name} (-${mv.stCost} ST)`);
+        }
+      });
+
+      // Adjust Stat form submit
+      document.getElementById('adjustStatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uid = document.getElementById('adjustStatUid').value;
+        const field = document.getElementById('adjustStatField').value;
+        const delta = parseInt(document.getElementById('adjustStatInput').value.trim(), 10);
+        if (isNaN(delta)) {
+          showToast('Enter a valid integer.');
+          return;
+        }
+        const m = match.team.members.find(x => x.uid === uid);
+        if (!m) return;
+        pushHistory();
+        const maxVal = field === 'hp' ? m.maxHp : m.maxSt;
+        m[field] = Math.max(0, Math.min(maxVal, m[field] + delta));
+        addLog(`${m.name} ${delta >= 0 ? '+' : ''}${delta} ${field.toUpperCase()} (${m[field]}/${maxVal})${field === 'hp' && m.hp === 0 ? ' [KO]' : ''}`);
+        closeModal('adjustStatModal');
+        saveMatch();
+        renderBattle();
+      });
+
+      // Adjust Max HP / ST form submit
+      document.getElementById('adjustMaxForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uid = document.getElementById('adjustMaxUid').value;
+        const newMaxHp = parseInt(document.getElementById('adjustMaxHpInput').value.trim(), 10);
+        const newMaxSt = parseInt(document.getElementById('adjustMaxStInput').value.trim(), 10);
+        if (isNaN(newMaxHp) || newMaxHp < 1 || isNaN(newMaxSt) || newMaxSt < 1) {
+          showToast('Enter valid numbers (minimum 1).');
+          return;
+        }
+        const m = match.team.members.find(x => x.uid === uid);
+        if (!m) return;
+        pushHistory();
+        m.maxHp = newMaxHp;
+        m.maxSt = newMaxSt;
+        if (m.hp > m.maxHp) m.hp = m.maxHp;
+        if (m.st > m.maxSt) m.st = m.maxSt;
+        addLog(`${m.name} Max updated → ${m.maxHp} HP / ${m.maxSt} ST`);
+        closeModal('adjustMaxModal');
+        saveMatch();
+        renderBattle();
+        showToast(`Max updated: ${m.maxHp} HP / ${m.maxSt} ST`);
+      });
+
+      // Chaos Wheels
+      document.querySelectorAll('[data-wheel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-wheel');
+          const list = CHAOS_WHEELS[type];
+          const pick = list[Math.floor(Math.random() * list.length)];
+          document.getElementById('chaosWheelLabel').textContent = `Wheel of ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+          document.getElementById('chaosWheelResult').textContent = pick;
+          addLog(`[Chaos - ${type.toUpperCase()}] ${pick}`);
+          saveMatch();
+          renderLog();
+        });
+      });
+
+      // Cards tab
+      document.getElementById('btnAddCard').addEventListener('click', () => openCardForm());
+      document.getElementById('btnResetCards').addEventListener('click', () => {
+        cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+        saveCards();
+        renderCardsLibrary();
+        showToast('Default cards restored!');
+      });
+      document.getElementById('btnExportCards').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(cards, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'jjba-tcg-cards.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported JSON!');
+      });
+      document.getElementById('importCardsInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed) || !parsed.length) throw new Error('Bad JSON');
+            cards = parsed;
+            saveCards();
+            renderCardsLibrary();
+            showToast(`Imported ${cards.length} cards!`);
+          } catch {
+            showToast('Invalid JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('cardLibraryGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-action') === 'edit-card') {
+          openCardForm(id);
+        } else if (btn.getAttribute('data-action') === 'delete-card') {
+          if (cards.length <= 1) return showToast('Keep at least 1 card.');
+          cards = cards.filter(c => c.id !== id);
+          saveCards();
+          renderCardsLibrary();
+          showToast('Card deleted.');
+        }
+      });
+
+      document.getElementById('cardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('cfId').value || `custom_${Date.now()}`;
+        const slots = ['M1', 'M2', 'M3', 'Ult'];
+        const moves = slots.map((slot, i) => ({
+          slot,
+          name: document.getElementById(`cf-mv-name-${i}`).value.trim(),
+          stCost: parseInt(document.getElementById(`cf-mv-st-${i}`).value, 10) || 0,
+          dmg: parseInt(document.getElementById(`cf-mv-dmg-${i}`).value, 10) || 0,
+          targets: parseInt(document.getElementById(`cf-mv-targets-${i}`).value, 10) || 0,
+          heal: parseInt(document.getElementById(`cf-mv-heal-${i}`).value, 10) || 0,
+          stRestore: parseInt(document.getElementById(`cf-mv-strest-${i}`).value, 10) || 0,
+          trueDmg: document.getElementById(`cf-mv-true-${i}`).checked
+        })).filter(mv => mv.slot !== 'M3' || mv.name !== '');
+        const card = {
+          id,
+          name: document.getElementById('cfName').value.trim(),
+          rarity: document.getElementById('cfRarity').value,
+          maxHp: parseInt(document.getElementById('cfHp').value, 10) || 500,
+          maxSt: parseInt(document.getElementById('cfSt').value, 10) || 250,
+          moves
+        };
+        const idx = cards.findIndex(c => c.id === id);
+        if (idx >= 0) cards[idx] = card;
+        else cards.push(card);
+        saveCards();
+        closeModal('cardFormModal');
+        renderCardsLibrary();
+        showToast('Card saved!');
+      });
+
+      // Setup tab listeners
+      document.getElementById('setupMode').addEventListener('change', (e) => {
+        document.getElementById('setupBossRow').classList.toggle('hidden', e.target.value !== 'Boss Battle');
+      });
+
+      document.getElementById('btnSetupAddCard').addEventListener('click', () => {
+        if (!setupDraft) initSetupDraft();
+        setupDraft.push(cards[0]?.id);
+        renderSetupSlots();
+      });
+
+      document.getElementById('setupSlotsContainer').addEventListener('change', (e) => {
+        if (e.target.hasAttribute('data-setup-slot')) {
+          setupDraft[parseInt(e.target.getAttribute('data-setup-slot'), 10)] = e.target.value;
+        }
+      });
+
+      document.getElementById('setupSlotsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="remove-slot"]');
+        if (!btn) return;
+        setupDraft.splice(parseInt(btn.getAttribute('data-slot'), 10), 1);
+        renderSetupSlots();
+      });
+
+      document.getElementById('btnStartMatch').addEventListener('click', () => {
+        const mode = document.getElementById('setupMode').value;
+        const teamName = document.getElementById('setupTeamName').value.trim() || 'My Team';
+        const isBoss = mode === 'Boss Battle' && document.getElementById('setupIsBoss').checked;
+        if (!setupDraft || setupDraft.length === 0) initSetupDraft();
+        historyStack = [];
+        match = {
+          mode,
+          round: 1,
+          log: [`New ${mode} match started for ${teamName}!`],
+          team: buildTeamRuntime(teamName, setupDraft, isBoss)
+        };
+        saveMatch();
+        renderBattle();
+        switchTab('battle');
+        showToast('Match started!');
+      });
+    });
+  </script>
+</body>
+</html>
